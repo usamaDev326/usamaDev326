@@ -337,43 +337,52 @@ function projectCard(p) {
   write(`projects/${p.slug}.svg`, card(W, H, body, { r: 20, glow: false, defs, title: p.title }));
 }
 
-function artifactsCard() {
-  const W = 1200, H = 300, a = artifacts, hue = T.pink;
-  const desc = wrap(a.desc, 17, 640);
-  const gameColors = [T.pink, T.amber, T.orange, T.violet, T.sky, T.teal];
-  let gx = 40, gy = 172 + (desc.length - 1) * 26, games = '';
-  a.games.forEach((g, i) => {
-    const w = tw(g, 13) + 38;
-    if (gx + w > 880) { gx = 40; gy += 38; }
-    games += chip(gx, gy, g, { color: gameColors[i % gameColors.length], dot: true })[0];
-    gx += w + 8;
-  });
+// The way into the arcade: the dino from Offline Dino runs along the bottom and clears a cactus on a loop.
+function gameZone() {
+  const W = 1200, H = 380, G = 318, DX = 830, ink = '#1D1A26', a = artifacts;
+  const q = (p) => `M${p[0]} ${p[1]}` + Array.from({ length: (p.length - 2) / 4 }, (_, i) => `Q${p.slice(2 + i * 4, 6 + i * 4).join(' ')}`).join('') + 'Z';
+  const body0 = q([-14, -13, -10.5, -7, -6.5, -9.4, -3, -11.6, -2.4, -14.6, -3.2, -22.2, 3.4, -22.2, 11.8, -22.6, 12, -18, 12.2, -14, 8, -13.8, 5.6, -13.6, 5.6, -11.8, 7.6, -6, 3.4, -4, -2, -2.4, -6, -4.6, -12.4, -6.4, -14, -13]);
+  const limb = (d, w, c) => `<path d="${d}" stroke="${ink}" stroke-width="${w + 2.2}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
+  const leg = (x, c, v) => `<g transform="translate(${x} -5.2)"><g>${limb('M0 0Q1.4 2 0 4.2H2.2', 2.9, c)}<animateTransform attributeName="transform" type="rotate" values="${v}" dur=".42s" repeatCount="indefinite"/></g></g>`;
+  const dino = `<g transform="translate(${DX} ${G + 2}) scale(5.4)" stroke-linecap="round" stroke-linejoin="round"><g>
+    ${leg(-1.6, '#237A37', '38;-38;38')}
+    <path d="M-1.5 -13Q-6 -16-8 -13T-14 -14" stroke="${ink}" stroke-width="4.6"/><path d="M-1.5 -13Q-6 -16-8 -13T-14 -14" stroke="#E63946" stroke-width="2.6"/>
+    <path d="M-11 -7.6L-11.2 -10.6L-8.6 -8.6ZM-8.4 -8L-8.2 -11.8L-4.8 -9.4ZM-5.4 -10L-5.4 -14.2L-1.6 -11.6ZM-4.6 -14L-4.4 -18L-0.8 -15.6ZM-3 -17.8L-3 -21.6L0.4 -19.2Z" fill="#FF9F1C" stroke="${ink}" stroke-width="1.6"/>
+    <path d="${body0}" fill="url(#dino)" stroke="${ink}" stroke-width="2.2"/><path d="${body0}" fill="url(#dino)"/>
+    <path d="M4.2 -12Q6.4 -7 3.2 -4.4Q0.6 -4 1.6 -8Q2.2 -11 4.2 -12Z" fill="#E6F9B5"/>
+    ${limb('M-2 -13.2Q2 -11 5.4 -12.7', 2.4, '#E63946')}${limb('M3.4 -9.4Q5.6 -7.4 7.4 -8.6', 1.5, '#4FBF55')}
+    <ellipse cx="4.8" cy="-18.3" rx="2.4" ry="2.6" fill="#fff" stroke="${ink}" stroke-width="1"/><ellipse cx="5.6" cy="-18.1" rx="1.35" ry="1.6" fill="${ink}"/><circle cx="6.1" cy="-18.8" r=".5" fill="#fff"/>
+    <path d="M6.6 -16.3Q8.8 -14.7 11.3 -16.5" stroke="#1D5C2B" stroke-width=".8"/>
+    ${leg(1.4, '#3FB24F', '-38;38;-38')}
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -23;0 0;0 0" keyTimes="0;.24;.345;.45;1" calcMode="spline" keySplines="0 0 1 1;.2 .6 .5 1;.5 0 .8 .4;0 0 1 1" dur="4s" repeatCount="indefinite"/></g></g>`;
+  const cactus = `<g stroke-linecap="round" fill="none"><g transform="translate(0 ${G})">
+    ${['M0 -30Q-24 -28-22 -58', 'M0 -42Q24 -40 22 -68', 'M0 -4V-84'].map((d, i) => `<path d="${d}" stroke="${ink}" stroke-width="${i === 2 ? 35 : 23}"/>`).join('')}
+    ${['M0 -30Q-24 -28-22 -58', 'M0 -42Q24 -40 22 -68', 'M0 -4V-84'].map((d, i) => `<path d="${d}" stroke="#2F9E6E" stroke-width="${i === 2 ? 24 : 12}"/>`).join('')}
+    <path d="M-5 -12V-80" stroke="#83DFAE" stroke-width="4"/><circle cy="-98" r="9" fill="#FF7FAE"/><circle cy="-98" r="4" fill="#FFD23F"/></g>
+    <animateTransform attributeName="transform" type="translate" from="${W + 60} 0" to="-60 0" dur="4s" repeatCount="indefinite"/></g>`;
+  const windows = (x, w, h, s) => Array.from({ length: Math.floor((w - 14) / 20) * Math.floor((h - 14) / 26) }, (_, i) => { const n = Math.floor((w - 14) / 20); return (i * 7 + s) % 5 < 2 ? `<rect x="${x + 12 + (i % n) * 20}" y="${G - h + 14 + Math.floor(i / n) * 26}" width="8" height="12" rx="1.5" fill="#FFD27A"/>` : ''; }).join('');
+  const city = (list, fill, lit) => list.map(([x, w, h], i) => `<rect x="${x}" y="${G - h}" width="${w}" height="${h + 4}" rx="6" fill="${fill}"/>${lit ? windows(x, w, h, i) : ''}`).join('');
+  const kite = (x, y, s, c1, c2, dur) => `<g transform="translate(${x} ${y}) scale(${s})"><g><path d="M0 40Q30 90 10 150T40 260" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><path d="M0 -44L30 0L0 44L-30 0Z" fill="${c1}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M0 -44L30 0H-30Z" fill="${c2}"/><path d="M0 -44V44M-30 0H30" stroke="${ink}" stroke-width="2"/><animateTransform attributeName="transform" type="rotate" values="-9;11;-9" dur="${dur}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" repeatCount="indefinite"/></g></g>`;
   const body = `
-  <circle cx="980" cy="60" r="220" fill="#DB2777" opacity=".2" filter="url(#blur)"/>
-  <circle cx="1120" cy="300" r="180" fill="#F59E0B" opacity=".14" filter="url(#blur)"/>
-  <rect x="40" y="36" width="56" height="56" rx="16" fill="${hue}" fill-opacity=".12" stroke="${hue}" stroke-opacity=".45"/>
-  ${icon('gamepad', 54, 50, 28, hue)}
-  <text x="114" y="66" font-size="26" font-weight="700" fill="${T.text}">${esc(a.title)}</text>
-  ${icon('repo', 114, 78, 14, T.muted)}<text x="134" y="90" class="mono" font-size="13" fill="${T.muted}">usamaDev326/${a.repo}</text>
-  <g><rect x="${114 + tw(a.title, 26) * 1.06 + 16}" y="44" width="${tw('SHIPS DAILY', 11, true) + 11 + 40}" height="26" rx="13" fill="${T.green}" fill-opacity=".1" stroke="${T.green}" stroke-opacity=".4"/>
-     <circle cx="${114 + tw(a.title, 26) * 1.06 + 32}" cy="57" r="3.5" fill="${T.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
-     <text x="${114 + tw(a.title, 26) * 1.06 + 42}" y="61.5" class="mono" font-size="11" letter-spacing="1" fill="${T.green}">SHIPS DAILY</text></g>
-  ${desc.map((l, i) => `<text x="40" y="${136 + i * 26}" font-size="17" fill="${T.sub}">${esc(l)}</text>`).join('')}
-  ${games}
-  <text x="40" y="${H - 28}" class="mono" font-size="13" fill="${hue}">play them → github.com/usamaDev326/${a.repo}</text>
-
-  <path d="M1000 205C1040 250 1060 270 1150 300" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
-  <g class="kite">
-    <path d="M1000 60L1046 128L1000 205L954 128Z" fill="url(#kite)"/>
-    <path d="M1000 60V205M954 128H1046" stroke="#0B1124" stroke-opacity=".45" stroke-width="2"/>
-    <path d="M1000 205c-8 14 8 22 0 36s8 22 0 34" stroke="${T.amber}" stroke-width="2.5" fill="none" class="tail"/>
-    <path d="M994 228l6 6 6-6M994 256l6 6 6-6" stroke="${T.pink}" stroke-width="2.5" fill="none"/>
-  </g>
-  ${[[880, 70], [1120, 110], [900, 220], [1150, 50], [840, 150]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" class="tw" style="animation-delay:${i * 0.6}s"/>`).join('')}`;
-  const defs = `<linearGradient id="kite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F472B6"/><stop offset=".5" stop-color="#FB923C"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>`;
-  const style = `.kite{transform-origin:1000px 205px;animation:sway 5s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-7deg) translate(0,0)}50%{transform:rotate(6deg) translate(10px,-10px)}}
-    .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}`;
-  write('projects/artifacts.svg', card(W, H, body, { r: 20, glow: false, defs, style, title: a.title }));
+  <rect width="${W}" height="${H}" fill="url(#dusk)"/>
+  <circle cx="1010" cy="196" r="150" fill="url(#halo)"/><circle cx="1010" cy="196" r="58" fill="#FFE07A"/>
+  ${city([[560, 90, 120], [665, 120, 172], [800, 80, 96], [905, 100, 140], [1030, 76, 88], [1120, 96, 190]], '#A8508A', false)}
+  ${city([[520, 110, 62], [640, 90, 92], [745, 130, 58], [890, 84, 84], [990, 120, 50], [1124, 90, 102]], '#5B2F78', true)}
+  <rect width="780" height="${H}" fill="url(#fade)"/>
+  ${kite(770, 74, 0.85, '#F43F7F', '#FFD23F', 4.6)}${kite(1130, 74, 0.7, '#19C7B5', '#FFFFFF', 3.8)}
+  <rect y="${G}" width="${W}" height="${H - G}" fill="#3A1F5C"/><rect y="${G}" width="${W}" height="5" fill="${ink}"/>
+  <path d="M-200 ${G + 32}H${W + 200}" stroke="#7C5AA8" stroke-width="5" stroke-dasharray="46 54" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="400" dur="1.22s" repeatCount="indefinite"/></path>
+  ${cactus}${dino}
+  <text x="52" y="102" font-size="46" font-weight="800" letter-spacing="-1" fill="#fff">${esc(a.title)}</text>
+  ${wrap(a.desc, 21, 590).map((l, i) => `<text x="54" y="${144 + i * 30}" font-size="21" fill="#F3E6FF">${esc(l)}</text>`).join('')}
+  <g><rect x="52" y="214" width="332" height="74" rx="37" fill="${ink}"/><rect x="52" y="208" width="332" height="74" rx="37" fill="#FFD23F"/>
+    <text x="88" y="255" font-size="28" font-weight="800" fill="${ink}">Enter Game Zone</text><path d="M338 233L356 245L338 257Z" fill="${ink}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" values="0 0;6 0;0 0" dur="1.2s" repeatCount="indefinite"/></path></g>`;
+  const stop = (o, c, p = 1) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${p}"/>`;
+  const defs = `<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">${stop(0, '#2A1B6B')}${stop(0.5, '#A23B8C')}${stop(0.86, '#FF8C5A')}</linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">${stop(0, '#2A1257', 0.92)}${stop(0.62, '#2A1257', 0.72)}${stop(1, '#2A1257', 0)}</linearGradient>
+  <linearGradient id="dino" x1="0" y1="0" x2="0" y2="1">${stop(0, '#6FDC6A')}${stop(1, '#2F9E44')}</linearGradient>
+  <radialGradient id="halo">${stop(0.3, '#FFE07A', 0.7)}${stop(1, '#FFE07A', 0)}</radialGradient>`;
+  write('game-zone.svg', card(W, H, body, { r: 24, glow: false, defs, title: 'Enter Game Zone' }));
 }
 
 /* ---------------- Pipeline: what I like building ---------------- */
@@ -454,7 +463,7 @@ about();
 stackOrbit();
 experienceTimeline();
 projects.forEach(projectCard);
-artifactsCard();
+gameZone();
 pipelineCard();
 educationCard();
 footer();

@@ -103,10 +103,8 @@ export const projects = [
 ];
 
 export const artifacts = {
-  repo: 'artifacts',
-  title: 'Daily Artifacts',
-  desc: 'A new self-contained browser game or interactive page, shipped every day. Canvas physics, Web Audio and a desi touch.',
-  games: ['Bo Kata', 'Load Shedding', 'Lantern Drift', 'Maze Quest', 'Moonlight Moth', 'Paper Skies'],
+  title: 'Eight games, ready to play',
+  desc: 'Kite fights, dark mazes and a dino with no internet. Built from scratch with canvas and JavaScript.',
 };
 
 export const pipeline = [
@@ -132,6 +130,7 @@ export const sections = [
   { id: 'stack', kicker: 'stack', title: 'Tech Stack', note: 'the tools in orbit' },
   { id: 'experience', kicker: 'career', title: 'Experience', note: 'where I have shipped' },
   { id: 'projects', kicker: 'work', title: 'Featured Projects', note: 'things I have built' },
+  { id: 'games', kicker: 'play', title: 'Game Zone', note: 'click a game to play it' },
   { id: 'approach', kicker: 'approach', title: 'What I Like Building', note: 'from requirement to production' },
   { id: 'analytics', kicker: 'activity', title: 'GitHub Analytics', note: 'refreshed daily by a workflow' },
   { id: 'education', kicker: 'learning', title: 'Education & Certifications', note: 'the foundation' },

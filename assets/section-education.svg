@@ -8,8 +8,8 @@
 </defs>
 <style>text{font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif}.mono{font-family:'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}</style>
 <circle cx="24" cy="40" r="22" fill="#7C3AED" fill-opacity=".08" stroke="url(#deep)" stroke-width="1.5"/>
-<text x="24" y="45.5" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="url(#deep)">07</text>
+<text x="24" y="45.5" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="url(#deep)">08</text>
 <text x="65" y="52" font-size="34" font-weight="700" letter-spacing="-.5" fill="url(#deep)">Education &amp; Certifications</text>
 <path d="M576 40.5H1196" stroke="url(#rule)" stroke-width="1.5"/>
-<g clip-path="url(#lane)"><rect y="39" width="160" height="3" rx="1.5" fill="url(#comet)"><animate attributeName="x" from="416" to="1200" dur="4s" begin="2.22s" repeatCount="indefinite"/></rect></g>
+<g clip-path="url(#lane)"><rect y="39" width="160" height="3" rx="1.5" fill="url(#comet)"><animate attributeName="x" from="416" to="1200" dur="4s" begin="2.59s" repeatCount="indefinite"/></rect></g>
 </svg>
